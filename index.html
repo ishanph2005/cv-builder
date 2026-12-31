@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IITKGP CDC CV Formatter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>IITKGP CDC CV Formatter</h1>
+      <p class="subtitle">Runs entirely in your browser. Your Gemini API key is stored locally in this browser only.</p>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <label for="apiKey">Gemini API Key</label>
+        <div class="input-group">
+          <input id="apiKey" type="password" placeholder="AIza..." autocomplete="off" />
+          <button id="toggleKeyBtn" type="button" class="secondary">Show</button>
+          <button id="saveKeyBtn" type="button">Save</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="grid">
+        <div class="row">
+          <label for="section">CV Section</label>
+          <select id="section">
+            <option>Projects</option>
+            <option>Internships</option>
+            <option>Positions of Responsibility</option>
+            <option>Competition/Conference</option>
+            <option>Awards and Achievements</option>
+            <option>Extracurricular Activities</option>
+            <option>Skills and Expertise</option>
+            <option>Coursework Information</option>
+          </select>
+        </div>
+        <div class="row compact-nums">
+          <div>
+            <label for="targetChars">Target</label>
+            <input id="targetChars" type="number" value="92" min="40" max="150" />
+          </div>
+          <div>
+            <label for="minChars">Min</label>
+            <input id="minChars" type="number" value="86" min="40" max="150" />
+          </div>
+          <div>
+            <label for="maxChars">Max</label>
+            <input id="maxChars" type="number" value="98" min="40" max="150" />
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="rawText">Raw CV Text</label>
+        <textarea id="rawText" rows="7" placeholder="Paste your raw project/internship/skills notes here..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button id="formatBtn" type="button">Format CV Block</button>
+        <span id="status" class="status"></span>
+      </div>
+    </section>
+
+    <section id="outputSection" class="card hidden">
+      <div class="output-header">
+        <h2>Formatted Output</h2>
+        <div class="actions-inline">
+          <button id="copyPlainBtn" type="button" class="secondary">Copy Plain Text</button>
+          <button id="copyHtmlBtn" type="button" class="secondary">Copy HTML</button>
+          <button id="copyJsonBtn" type="button" class="secondary">Copy JSON</button>
+        </div>
+      </div>
+      <div id="preview" class="preview"></div>
+
+      <div class="row followup">
+        <label for="followupInput">Follow-up Edit Instruction</label>
+        <div class="input-group">
+          <input id="followupInput" type="text" placeholder="e.g., Make bullet 2 slightly shorter without losing metrics" />
+          <button id="followupBtn" type="button">Apply Edit</button>
+        </div>
+      </div>
+
+      <details>
+        <summary>Raw JSON</summary>
+        <pre id="rawJson"></pre>
+      </details>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
